@@ -26,7 +26,7 @@ protocol ConnectionRepositoryProtocol: AnyObject {
 
     func handleConnectionUpdate(
         state: WebSocketConnectionState,
-        onExpiredToken: () -> Void
+        onExpiredToken: @escaping @Sendable () -> Void
     )
 }
 
@@ -169,7 +169,7 @@ class ConnectionRepository: @unchecked Sendable {
 
     func handleConnectionUpdate(
         state: WebSocketConnectionState,
-        onExpiredToken: () -> Void
+        onExpiredToken: @escaping @Sendable () -> Void
     ) {
         let event = ConnectionStatusUpdated(webSocketConnectionState: state)
         if event.connectionStatus != connectionStatus {
@@ -286,28 +286,3 @@ class ConnectionRepository: @unchecked Sendable {
 }
 
 extension ConnectionRepository: ConnectionRepositoryProtocol {}
-
-protocol AsyncConnectionRepositoryProtocol: Sendable {
-    // TODO: connectionId and connectionStatus changed to AsyncStream<ConnectionId?> and AsyncStream<ConnectionStatus>
-    var connectionId: ConnectionId? { get }
-    var connectionStatus: ConnectionStatus { get }
-
-    func initialize() async
-
-    func connect() async throws
-
-    func disconnect(
-        source: WebSocketConnectionState.DisconnectionSource,
-        completion: @escaping @Sendable () -> Void
-    ) async
-
-    func provideConnectionId(
-        timeout: TimeInterval,
-        completion: @escaping @Sendable (Result<ConnectionId, Error>) -> Void
-    ) async
-
-    func handleConnectionUpdate(
-        state: WebSocketConnectionState,
-        onExpiredToken: @Sendable @escaping () async -> Void
-    ) async
-}
