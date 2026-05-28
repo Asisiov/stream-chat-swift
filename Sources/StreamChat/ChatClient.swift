@@ -876,4 +876,24 @@ extension ClientError {
             """
         }
     }
+    
+    public final class MissingWebSocketEncoder: ClientError, @unchecked Sendable {
+        override public var localizedDescription: String {
+            "Missing WebSocket Encoder"
+        }
+    }
+    
+    public final class MissingWebSocketEndpoint: ClientError, @unchecked Sendable {
+        override public var localizedDescription: String {
+            "Missing WebSocket Endpoint"
+        }
+    }
+    
+    public final class ConnectionNotEstablished: ClientError, @unchecked Sendable {
+        override public var localizedDescription: String {
+            "Connection is not established"
+        }
+    }
+    
+    //
 }

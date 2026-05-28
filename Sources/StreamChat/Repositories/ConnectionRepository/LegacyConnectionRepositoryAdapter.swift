@@ -44,8 +44,14 @@ final class LegacyConnectionRepositoryAdapter: ConnectionRepositoryProtocol {
         task?.cancel()
         task = Task { [asyncRepository] in
             guard !Task.isCancelled else { return }
-            await asyncRepository.disconnect(source: source)
-            completion()
+            
+            do {
+                try await asyncRepository.disconnect(source: source)
+                completion()
+            } catch {
+                log.error("Failed to disconnect: \(error)")
+                completion()
+            }
         }
     }
     
